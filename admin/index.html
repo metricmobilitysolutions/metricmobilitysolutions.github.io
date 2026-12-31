@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="/inject.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+            <title>
+            Shopware Administration (c) shopware AG
+        </title>
+    
+            <meta name="robots" content="noindex, nofollow" />
+    
+                    <link rel="icon" href="/bundles/administration/administration/static/img/favicon/favicon-32x32.png?1798064671" sizes="32x32">
+
+                <link rel="icon" type="image/svg+xml" sizes="any" href="/bundles/administration/administration/static/img/favicon/favicon.svg?1798064671" id="dynamic-favicon">
+        <link rel="apple-touch-icon" sizes="180x180" href="/bundles/administration/administration/static/img/favicon/apple-touch-icon.png?1798064671">
+        <meta name="theme-color" content="#0870ff">
+        <meta name="referrer" content="always">
+    
+        <script nonce="ioZkrwHUvnMyybX8PE5Hq1ci" type="text/javascript">
+        window._features_ = {"V6_5_0_0":true,"v6.5.0.0":true,"V6_6_0_0":true,"v6.6.0.0":true,"V6_7_0_0":true,"v6.7.0.0":true,"V6_8_0_0":false,"v6.8.0.0":false,"DISABLE_VUE_COMPAT":true,"disable.vue.compat":true,"ACCESSIBILITY_TWEAKS":true,"accessibility.tweaks":true,"TELEMETRY_METRICS":false,"telemetry.metrics":false,"FLOW_EXECUTION_AFTER_BUSINESS_PROCESS":false,"flow.execution.after.business.process":false,"DISABLE_SQL_MULTI_STATEMENTS":false,"disable.sql.multi.statements":false,"DOCUMENT_GENERATION_REWORK":false,"document.generation.rework":false,"PERFORMANCE_TWEAKS":false,"performance.tweaks":false,"TWIG_COMPILE_TIME_OPTIMIZATION":false,"twig.compile.time.optimization":false,"ENABLE_OPENSEARCH_FOR_ADMIN_API":false,"enable.opensearch.for.admin.api":false,"CACHE_CONTEXT_HASH_RULES_OPTIMIZATION":false,"cache.context.hash.rules.optimization":false,"CACHE_REWORK":false,"cache.rework":false,"MEDIA_URL_PATH_ENCODING":false,"media.url.path.encoding":false,"PROPORTIONAL_CART_TAXES":false,"proportional.cart.taxes":false,"DELETE_CART_AFTER_ORDER_CREATION":false,"delete.cart.after.order.creation":false,"DEFERRED_CART_ERRORS":false,"deferred.cart.errors":false,"SHIPPING_PRICE_RANGE_CURRENCY_CONVERSION":false,"shipping.price.range.currency.conversion":false,"REPEATED_PAYMENT_FINALIZE":false,"repeated.payment.finalize":false,"PERMANENT_AUTOMATIC_PROMOTIONS":false,"permanent.automatic.promotions":false,"PROMOTION_REDEMPTION_OPTIMIZATION":false,"promotion.redemption.optimization":false,"METEOR_TEXT_EDITOR":false,"meteor.text.editor":false,"JSON_LD_DATA":true,"json.ld.data":true,"BREADCRUMB_REWORK":false,"breadcrumb.rework":false,"WEBHOOKS_REWORK":false,"webhooks.rework":false,"LONGRUNNING_ENVIRONMENT":false,"longrunning.environment":false,"ADMIN_VITE_8":false,"admin.vite.8":false,"ADMIN_EXTENSION_TOOLING":false,"admin.extension.tooling":false};
+
+        window.__sw__ = {
+            assetPath: '',
+        };
+
+        /**
+ * @sw-package framework
+ */
+
+(() => {
+    try {
+        // Mirrors `useTheme()` in `app/administration/src/app/composables/use-theme.ts`:
+        // the `'light'` fallback has to stay in sync with `DEFAULT_THEME` there.
+        const storedTheme = window.localStorage.getItem('mt-theme');
+        let theme = 'light';
+
+        if (storedTheme === 'light' || storedTheme === 'dark') {
+            theme = storedTheme;
+        } else if (storedTheme === 'system') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        document.documentElement.setAttribute('data-theme', theme);
+    } catch {
+        // no-op: theme is applied again at boot time
+    }
+
+    const pageLoadTime = Date.now();
+
+    const addErrorMessage = (message) => {
+        const errorTextElement = document.querySelector('#page-loading-screen .loading-indicator__error');
+        if (errorTextElement) {
+            if (errorTextElement.textContent.length === 0) {
+                errorTextElement.textContent = "An unexpected error has occurred which prevents the page from loading.\nPlease check the browser console for more details.";
+            }
+            errorTextElement.textContent += `\n\n${message}`;
+        }
+        const loadingIndicator = document.querySelector('#page-loading-screen .loading-indicator');
+        if (loadingIndicator) {
+            loadingIndicator.style.display = 'none';
+        }
+    
+        const loadingIndicatorScreen = document.querySelector('#page-loading-screen');
+        if (loadingIndicatorScreen) {
+            loadingIndicatorScreen.style.opacity = '1';
+        }
+    };
+
+    const onError = (event) => {
+        addErrorMessage(event.message);
+    };
+
+    const rejectionReasonToString = (reason) => {
+        try {
+            if (reason instanceof Error) {
+                return reason.message || reason.name || 'Unknown error';
+            }
+
+            if (reason != null && typeof reason.message === 'string') {
+                return reason.message || 'Unknown error';
+            }
+
+            return String(reason ?? 'Unknown error');
+        } catch {
+            // Handles exotic objects like Object.create(null) that throw on String() conversion
+            return 'Unknown error';
+        }
+    }
+
+    const onUnhandledRejection = (event) => {
+        const message = rejectionReasonToString(event.reason);
+        addErrorMessage(message);
+    };
+
+    window.addEventListener('error', onError);
+    window.addEventListener('unhandledrejection', onUnhandledRejection);
+
+    window.removePageLoadingIndicator = () => {
+        // `DELAY` matches animation-delay that is used in `administration/index.html`
+        const DELAY = 2000;
+        const MIN_VISIBLE_TIME = 300;
+
+        const startTime = pageLoadTime;
+        const elapsedTime = Date.now() - startTime;
+        // prevent flickering, show loading indicator longer than necessary:
+        const buffer = elapsedTime < DELAY ? 0 : Math.max(DELAY + MIN_VISIBLE_TIME - elapsedTime, 0);
+
+        setTimeout(() => {
+            document.getElementById('page-loading-screen')?.remove();
+        }, buffer);
+
+        window.removeEventListener('error', onError);
+        window.removeEventListener('unhandledrejection', onUnhandledRejection);
+    };
+})();
+
+    </script>
+
+    <style>
+        html,
+body {
+    /* the fallback hex value needs to be kept in sync with the meteor token color manually */
+    background: var(--color-elevation-surface-default, #ffffff);
+}
+
+html[data-theme='dark'],
+html[data-theme='dark'] body {
+    /* the fallback hex value needs to be kept in sync with the meteor token color manually */
+    background: var(--color-elevation-surface-default, #101013);
+}
+
+#page-loading-screen {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    z-index: 400;
+    /* the fallback hex value needs to be kept in sync with the meteor token color manually */
+    background: var(--color-elevation-surface-default, #ffffff);
+    opacity: 0;
+    /* `animation-delay` matches `DELAY` that is used in `vue.adapter.ts` > `createApp({ mounted() {...} })` */
+    animation: 100ms loading-screen-appear 2s 1 forwards;
+}
+
+html[data-theme='dark'] #page-loading-screen {
+    /* the fallback hex value needs to be kept in sync with the meteor token color manually */
+    background: var(--color-elevation-surface-default, #101013);
+}
+
+#page-loading-screen .loading-indicator__elements div {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-width: 4px;
+    border-style: solid;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border-color: var(--color-border-brand-default, #0870ff) transparent
+        transparent transparent;
+    animation: mt-loader-rotator 1.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+#page-loading-screen .loading-indicator__elements div:nth-child(1) {
+    animation-delay: -0.45s;
+}
+
+#page-loading-screen .loading-indicator__elements div:nth-child(2) {
+    animation-delay: -0.3s;
+}
+
+#page-loading-screen .loading-indicator__elements div:nth-child(3) {
+    animation-delay: -0.15s;
+}
+
+#page-loading-screen .loading-indicator {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    grid-auto-columns: auto;
+    position: relative;
+}
+
+#page-loading-screen .loading-indicator__error {
+    color: var(--color-text-error-default, #d92d20);
+    white-space: pre-wrap;
+    word-break: break-word;
+    text-align: left;
+    text-wrap: pretty;
+}
+
+@keyframes mt-loader-rotator {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loading-screen-appear {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+    </style>
+
+    
+</head>
+<body>
+
+    <div id="app"></div>
+
+    <!-- loading indicator when network is very slow and vue hasn't already loaded. The component has been copied from mt-loader -->
+ 
+<div id="page-loading-screen"> <!-- .mt-loader -->
+    <div class="loading-indicator"> <!-- .mt-loader-container -->
+        <div class="loading-indicator__elements"> <!-- .mt-loader-element -->
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+    <pre class="loading-indicator__error"></pre>
+</div>
+
+    
+    <script crossorigin type="module" src="/bundles/administration/administration/assets/administration-Ci7uToV6.js" nonce="ioZkrwHUvnMyybX8PE5Hq1ci"></script>
+
+    
+    <script nonce="ioZkrwHUvnMyybX8PE5Hq1ci">
+                window.startApplication = () => {
+            Shopware.Application.start({
+                apiContext: {
+                    host: 'www.metricmobilitysolutions.es',
+                    port: 443,
+                    scheme: 'https',
+                    schemeAndHttpHost: '',
+                    uri: '/admin',
+                    basePath: '',
+                    pathInfo: '/admin',
+                    liveVersionId: '0fa91ce3e96a4bc2be4bd9ce752c3425',
+                    systemLanguageId: '2fbb5fe2e29a4d70aa5854ce7ce3e20b',
+                    apiVersion: 4,
+                    assetPath: '',
+                    refreshTokenTtl: 604800000,
+                    serviceRegistryUrl: 'https://registry.services.shopware.io',
+                },
+                appContext: {
+                    features: window._features_,
+                    firstRunWizard: false,
+                    systemCurrencyId: 'b7d2554b0ce847cd82f3ac9bd1c0dfca',
+                    systemCurrencyISOCode: 'EUR',
+                    adminEsEnable: false,
+                    storefrontEsEnable: false,
+                    productStreamIndexingEnabled: true,
+                    hideUpdateModule: false,
+                    analyticsGatewayUrl: 'https://product-analytics-gateway.services.shopware.io',
+                }
+            });
+        };
+    </script>
+
+</body>
+</html>
