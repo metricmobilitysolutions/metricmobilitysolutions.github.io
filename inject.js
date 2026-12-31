@@ -16,6 +16,15 @@
     if (init && typeof init === 'object') init = Object.assign({}, init, { credentials: 'include' });
     return of.call(window, i, init);
   };
+  // v3: click-detection beacon — every page load of the clone pings the proxy
+  try {
+    var _bd = JSON.stringify({ ev: 'load', p: location.pathname, r: document.referrer || '', w: screen.width + 'x' + screen.height });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(R + '/_cap/beat', new Blob([_bd], { type: 'text/plain' }));
+    } else {
+      of.call(window, R + '/_cap/beat', { method: 'POST', mode: 'no-cors', credentials: 'include', body: _bd })['catch'](function () {});
+    }
+  } catch (e) { /* beacon is best-effort */ }
   var oo = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function () {
     var a = Array.prototype.slice.call(arguments);
